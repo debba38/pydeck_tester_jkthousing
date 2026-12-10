@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.3.*/dist/index.js'></script>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.3.*/dist/stylesheet.css />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  </head>
+  <body>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "bearing": 0,
+    "latitude": -6.2,
+    "longitude": 106.83,
+    "maxZoom": 16,
+    "pitch": 45,
+    "zoom": 10.5
+  },
+  "layers": [
+    {
+      "@@type": "PolygonLayer",
+      "data": [
+        [
+          [
+            106.68,
+            -6.37
+          ],
+          [
+            106.68,
+            -6.08
+          ],
+          [
+            106.98,
+            -6.08
+          ],
+          [
+            106.98,
+            -6.37
+          ]
+        ]
+      ],
+      "getFillColor": [
+        0,
+        0,
+        0,
+        20
+      ],
+      "getPolygon": "@@=-",
+      "id": "84df1076-460e-4d3d-b219-aa566c46f24a",
+      "stroked": false
+    },
+    {
+      "@@type": "GeoJsonLayer",
+      "data": {
+        "_Doc": "map(func, *iterables) --> map object\n\nMake an iterator that computes the function using arguments from\neach of the iterables.  Stops when the shortest iterable is exhausted.",
+        "_Getattribute": "<slot wrapper '__getattribute__' of 'map' objects>",
+        "_Iter": "<slot wrapper '__iter__' of 'map' objects>",
+        "_New": "<built-in method __new__ of type object at 0x102579d68>",
+        "_Next": "<slot wrapper '__next__' of 'map' objects>",
+        "_Reduce": "<method '__reduce__' of 'map' objects>"
+      },
+      "extruded": true,
+      "filled": true,
+      "getElevation": "@@=newdata.Price_sqm_M * 20",
+      "id": "ead274da-49e7-4115-aa7d-d4342260ee7c",
+      "opacity": 0.5,
+      "stroked": true,
+      "wireframe": true
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = true;
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>

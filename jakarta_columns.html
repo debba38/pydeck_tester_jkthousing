@@ -1,0 +1,6206 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <title>pydeck</title>
+        <script src="https://api.tiles.mapbox.com/mapbox-gl-js/v1.13.0/mapbox-gl.js"></script>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.14.0/dist/maplibre-gl.css" />
+    <script src='https://cdn.jsdelivr.net/npm/@deck.gl/jupyter-widget@~9.3.*/dist/index.js'></script>
+    <link rel="stylesheet" href=https://cdn.jsdelivr.net/npm/@deck.gl/widgets@~9.3.*/dist/stylesheet.css />
+    <style>
+    body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#deck-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+#deck-container canvas {
+  z-index: 1;
+  background: none;
+}
+
+#deck-container .error_text {
+  color: red;
+  background: none;
+  position: absolute;
+  z-index: 100;
+}
+    </style>
+  </head>
+  <body>
+    <div id="deck-container">
+    </div>
+  </body>
+  <script>
+    const container = document.getElementById('deck-container');
+    const jsonInput = {
+  "initialViewState": {
+    "bearing": -15,
+    "latitude": -6.22,
+    "longitude": 106.83,
+    "pitch": 50,
+    "zoom": 10.5
+  },
+  "layers": [
+    {
+      "@@type": "ColumnLayer",
+      "data": [
+        {
+          "Area": "Alam Sutera",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.2418343,
+          "listings": 9,
+          "lon": 106.6565647,
+          "price": 23.8
+        },
+        {
+          "Area": "Ampera",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.2936735,
+          "listings": 2,
+          "lon": 106.8217855,
+          "price": 23.4
+        },
+        {
+          "Area": "Ancol",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.128115,
+          "listings": 2,
+          "lon": 106.8451374,
+          "price": 20.6
+        },
+        {
+          "Area": "Antapani",
+          "City": "Bandung",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.9178562,
+          "listings": 5,
+          "lon": 107.6598814,
+          "price": 12.9
+        },
+        {
+          "Area": "Arcamanik",
+          "City": "Bandung",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.9214466,
+          "listings": 3,
+          "lon": 107.6770159,
+          "price": 9.9
+        },
+        {
+          "Area": "BSB City",
+          "City": "Semarang",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -7.0267058,
+          "listings": 22,
+          "lon": 110.333959,
+          "price": 20.7
+        },
+        {
+          "Area": "BSD",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.2911153,
+          "listings": 12,
+          "lon": 106.6266979,
+          "price": 22.7
+        },
+        {
+          "Area": "BSD City",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.3034203,
+          "listings": 9,
+          "lon": 106.6528889,
+          "price": 23.8
+        },
+        {
+          "Area": "BSD Delatinos",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            223,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 2,
+          "lon": NaN,
+          "price": 25.7
+        },
+        {
+          "Area": "BSD Duta Bintaro",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 16.3
+        },
+        {
+          "Area": "BSD Foresta",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.302458,
+          "listings": 2,
+          "lon": 106.6518719,
+          "price": 19.4
+        },
+        {
+          "Area": "BSD Giri Loka",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 16.5
+        },
+        {
+          "Area": "BSD Green Cove",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 21.6
+        },
+        {
+          "Area": "BSD Green Wich",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 19.4
+        },
+        {
+          "Area": "BSD Griya Loka",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.3057505,
+          "listings": 1,
+          "lon": 106.6795155,
+          "price": 15.0
+        },
+        {
+          "Area": "BSD Puspita Loka",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.2873635,
+          "listings": 2,
+          "lon": 106.672788,
+          "price": 21.0
+        },
+        {
+          "Area": "BSD The Green",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.3132302,
+          "listings": 1,
+          "lon": 106.6710321,
+          "price": 19.0
+        },
+        {
+          "Area": "Babakan Madang",
+          "City": "Bogor",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.5794306,
+          "listings": 2,
+          "lon": 106.8926238,
+          "price": 20.0
+        },
+        {
+          "Area": "Babelan",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.1641587,
+          "listings": 2,
+          "lon": 107.040592,
+          "price": 11.1
+        },
+        {
+          "Area": "Baleendah",
+          "City": "Bandung",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.999963,
+          "listings": 1,
+          "lon": 107.620874,
+          "price": 10.5
+        },
+        {
+          "Area": "Bambu Apus",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3137921,
+          "listings": 3,
+          "lon": 106.9001301,
+          "price": 12.5
+        },
+        {
+          "Area": "Bandung Kota",
+          "City": "Bandung",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.8611533,
+          "listings": 9,
+          "lon": 107.591677,
+          "price": 18.1
+        },
+        {
+          "Area": "Bandung Wetan",
+          "City": "Bandung",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.9051357,
+          "listings": 1,
+          "lon": 107.6166566,
+          "price": 9.4
+        },
+        {
+          "Area": "Banjar Wijaya",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.196723,
+          "listings": 1,
+          "lon": 106.6583303,
+          "price": 18.9
+        },
+        {
+          "Area": "Bantar Gebang",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.3493891,
+          "listings": 1,
+          "lon": 106.9973779,
+          "price": 18.0
+        },
+        {
+          "Area": "Banyumanik",
+          "City": "Semarang",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -7.0606682,
+          "listings": 22,
+          "lon": 110.4189276,
+          "price": 15.1
+        },
+        {
+          "Area": "Baranangsiang",
+          "City": "Bogor",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.6098861,
+          "listings": 1,
+          "lon": 106.8148447,
+          "price": 10.0
+        },
+        {
+          "Area": "Batununggal",
+          "City": "Bandung",
+          "fill": [
+            255,
+            212,
+            0,
+            220
+          ],
+          "lat": -6.9280541,
+          "listings": 6,
+          "lon": 107.6404417,
+          "price": 33.5
+        },
+        {
+          "Area": "Batutulis",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 13.7
+        },
+        {
+          "Area": "Beji",
+          "City": "Depok",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3725756,
+          "listings": 11,
+          "lon": 106.8183901,
+          "price": 12.5
+        },
+        {
+          "Area": "Bekasi",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.2362143,
+          "listings": 3,
+          "lon": 106.9987436,
+          "price": 13.4
+        },
+        {
+          "Area": "Bekasi Kota",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.2362143,
+          "listings": 2,
+          "lon": 106.9987436,
+          "price": 16.1
+        },
+        {
+          "Area": "Bekasi Selatan",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.2479999,
+          "listings": 1,
+          "lon": 106.9872051,
+          "price": 23.6
+        },
+        {
+          "Area": "Bekasi Timur",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.246862,
+          "listings": 5,
+          "lon": 107.0182065,
+          "price": 16.0
+        },
+        {
+          "Area": "Bekasi Utara",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.2513566,
+          "listings": 6,
+          "lon": 107.0110483,
+          "price": 13.4
+        },
+        {
+          "Area": "Bendungan Hilir",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            190,
+            0,
+            220
+          ],
+          "lat": -6.2085873,
+          "listings": 7,
+          "lon": 106.8083837,
+          "price": 48.6
+        },
+        {
+          "Area": "Benowo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            249,
+            0,
+            220
+          ],
+          "lat": -7.2339099,
+          "listings": 1,
+          "lon": 112.6152676,
+          "price": 6.9
+        },
+        {
+          "Area": "Bintara",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.2354818,
+          "listings": 3,
+          "lon": 106.9590778,
+          "price": 9.2
+        },
+        {
+          "Area": "Bintaro",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.2682262,
+          "listings": 3,
+          "lon": 106.7648364,
+          "price": 20.8
+        },
+        {
+          "Area": "Bintaro",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.2737145,
+          "listings": 49,
+          "lon": 106.7476998,
+          "price": 20.5
+        },
+        {
+          "Area": "Blok M",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2448705,
+          "listings": 1,
+          "lon": 106.8009281,
+          "price": 15.7
+        },
+        {
+          "Area": "Blok S",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2358263,
+          "listings": 1,
+          "lon": 106.8149185,
+          "price": 15.7
+        },
+        {
+          "Area": "Bogor Barat",
+          "City": "Bogor",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.5762033,
+          "listings": 4,
+          "lon": 106.768262,
+          "price": 12.9
+        },
+        {
+          "Area": "Bogor Nirwana Residence",
+          "City": "Bogor",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.6201764,
+          "listings": 1,
+          "lon": 106.7967105,
+          "price": 12.0
+        },
+        {
+          "Area": "Bogor Selatan",
+          "City": "Bogor",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.6422893,
+          "listings": 1,
+          "lon": 106.8076973,
+          "price": 14.3
+        },
+        {
+          "Area": "Bogor Tengah",
+          "City": "Bogor",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.5924757,
+          "listings": 1,
+          "lon": 106.7973212,
+          "price": 23.9
+        },
+        {
+          "Area": "Bogor Utara",
+          "City": "Bogor",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.5693876,
+          "listings": 2,
+          "lon": 106.8169466,
+          "price": 10.2
+        },
+        {
+          "Area": "Bojong Gede",
+          "City": "Bogor",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.4773043,
+          "listings": 3,
+          "lon": 106.7907912,
+          "price": 10.6
+        },
+        {
+          "Area": "Bojong Indah",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.1602142,
+          "listings": 1,
+          "lon": 106.7361338,
+          "price": 14.7
+        },
+        {
+          "Area": "Bojong Sari",
+          "City": "Depok",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.397375,
+          "listings": 3,
+          "lon": 106.7454886,
+          "price": 16.8
+        },
+        {
+          "Area": "Bojongloa Kidul",
+          "City": "Bandung",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.9470362,
+          "listings": 3,
+          "lon": 107.5962714,
+          "price": 13.3
+        },
+        {
+          "Area": "Bojongsoang",
+          "City": "Bandung",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.9816369,
+          "listings": 1,
+          "lon": 107.6365711,
+          "price": 22.4
+        },
+        {
+          "Area": "Buah Batu",
+          "City": "Bandung",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.9646675,
+          "listings": 12,
+          "lon": 107.629938,
+          "price": 14.6
+        },
+        {
+          "Area": "Buaran",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.2156064,
+          "listings": 1,
+          "lon": 106.92316,
+          "price": 8.8
+        },
+        {
+          "Area": "Bukit Duri",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2201045,
+          "listings": 1,
+          "lon": 106.8565986,
+          "price": 15.7
+        },
+        {
+          "Area": "Bukit Sari",
+          "City": "Semarang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.0438649,
+          "listings": 3,
+          "lon": 110.4214429,
+          "price": 13.4
+        },
+        {
+          "Area": "Bungur",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.1716401,
+          "listings": 1,
+          "lon": 106.8480958,
+          "price": 8.1
+        },
+        {
+          "Area": "CBD",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.1270291,
+          "listings": 1,
+          "lon": 106.7896196,
+          "price": 15.7
+        },
+        {
+          "Area": "Cakung",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.219081,
+          "listings": 20,
+          "lon": 106.9524791,
+          "price": 16.1
+        },
+        {
+          "Area": "Candi Golf",
+          "City": "Semarang",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -7.0210085,
+          "listings": 6,
+          "lon": 110.4289333,
+          "price": 18.9
+        },
+        {
+          "Area": "Candisari",
+          "City": "Semarang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -7.0159361,
+          "listings": 2,
+          "lon": 110.4288787,
+          "price": 14.3
+        },
+        {
+          "Area": "Cawang",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.245907,
+          "listings": 1,
+          "lon": 106.8712296,
+          "price": 21.1
+        },
+        {
+          "Area": "Cempaka Putih",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.1812045,
+          "listings": 30,
+          "lon": 106.8685244,
+          "price": 22.6
+        },
+        {
+          "Area": "Cengkareng",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.1528985,
+          "listings": 5,
+          "lon": 106.7447182,
+          "price": 19.4
+        },
+        {
+          "Area": "Cengkareng Barat",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.138481,
+          "listings": 1,
+          "lon": 106.7233794,
+          "price": 12.5
+        },
+        {
+          "Area": "Ciangsana",
+          "City": "Bogor",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.3542376,
+          "listings": 1,
+          "lon": 106.9585672,
+          "price": 10.0
+        },
+        {
+          "Area": "Ciater",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.3206914,
+          "listings": 1,
+          "lon": 106.69668,
+          "price": 20.9
+        },
+        {
+          "Area": "Ciawi",
+          "City": "Bogor",
+          "fill": [
+            255,
+            250,
+            0,
+            220
+          ],
+          "lat": -6.6977099,
+          "listings": 1,
+          "lon": 106.8844777,
+          "price": 6.0
+        },
+        {
+          "Area": "Cibinong",
+          "City": "Bogor",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.4806274,
+          "listings": 3,
+          "lon": 106.8337589,
+          "price": 12.1
+        },
+        {
+          "Area": "Cibiru",
+          "City": "Bandung",
+          "fill": [
+            255,
+            255,
+            0,
+            220
+          ],
+          "lat": -6.915059,
+          "listings": 1,
+          "lon": 107.7211914,
+          "price": 2.3
+        },
+        {
+          "Area": "Cibubur",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.3903244,
+          "listings": 2,
+          "lon": 106.9206062,
+          "price": 19.6
+        },
+        {
+          "Area": "Cibubur",
+          "City": "Bogor",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.3935197,
+          "listings": 8,
+          "lon": 106.9584574,
+          "price": 13.2
+        },
+        {
+          "Area": "Cibubur",
+          "City": "Depok",
+          "fill": [
+            255,
+            250,
+            0,
+            220
+          ],
+          "lat": -6.3757917,
+          "listings": 2,
+          "lon": 106.8962726,
+          "price": 5.9
+        },
+        {
+          "Area": "Cibubur",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.3561085,
+          "listings": 15,
+          "lon": 106.883563,
+          "price": 13.7
+        },
+        {
+          "Area": "Cideng",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            209,
+            0,
+            220
+          ],
+          "lat": -6.1748602,
+          "listings": 3,
+          "lon": 106.8091497,
+          "price": 35.3
+        },
+        {
+          "Area": "Cigadung",
+          "City": "Bandung",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.8799029,
+          "listings": 1,
+          "lon": 107.6251418,
+          "price": 9.0
+        },
+        {
+          "Area": "Cihanjuang",
+          "City": "Bandung",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.908207,
+          "listings": 3,
+          "lon": 107.6343747,
+          "price": 10.2
+        },
+        {
+          "Area": "Cijantung",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.3220385,
+          "listings": 3,
+          "lon": 106.8581623,
+          "price": 9.4
+        },
+        {
+          "Area": "Cikarang Selatan",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.3508196,
+          "listings": 1,
+          "lon": 107.1146194,
+          "price": 13.9
+        },
+        {
+          "Area": "Cikarang Timur",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.3377119,
+          "listings": 1,
+          "lon": 107.1887078,
+          "price": 10.2
+        },
+        {
+          "Area": "Cikeas",
+          "City": "Bogor",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.5925649,
+          "listings": 2,
+          "lon": 106.8503826,
+          "price": 20.9
+        },
+        {
+          "Area": "Cikini",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            67,
+            0,
+            220
+          ],
+          "lat": -6.1985052,
+          "listings": 1,
+          "lon": 106.8412799,
+          "price": 136.0
+        },
+        {
+          "Area": "Cikoko",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.2434846,
+          "listings": 1,
+          "lon": 106.8570718,
+          "price": 16.0
+        },
+        {
+          "Area": "Cikokol",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.2082303,
+          "listings": 1,
+          "lon": 106.6299215,
+          "price": 16.2
+        },
+        {
+          "Area": "Cikupa Citra Raya",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.2433781,
+          "listings": 2,
+          "lon": 106.5207152,
+          "price": 8.0
+        },
+        {
+          "Area": "Cikutra",
+          "City": "Bandung",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.8993026,
+          "listings": 1,
+          "lon": 107.6372911,
+          "price": 12.3
+        },
+        {
+          "Area": "Cilandak",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            222,
+            0,
+            220
+          ],
+          "lat": -6.2897982,
+          "listings": 9,
+          "lon": 106.7969264,
+          "price": 26.3
+        },
+        {
+          "Area": "Cilangkap",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3337625,
+          "listings": 5,
+          "lon": 106.9080579,
+          "price": 12.6
+        },
+        {
+          "Area": "Cilebut",
+          "City": "Bogor",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.5307239,
+          "listings": 4,
+          "lon": 106.8006884,
+          "price": 24.3
+        },
+        {
+          "Area": "Cileungsi",
+          "City": "Bogor",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.4070489,
+          "listings": 4,
+          "lon": 107.0030868,
+          "price": 8.3
+        },
+        {
+          "Area": "Cileunyi",
+          "City": "Bandung",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.9411936,
+          "listings": 3,
+          "lon": 107.7434564,
+          "price": 10.7
+        },
+        {
+          "Area": "Cilodong",
+          "City": "Depok",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.426614,
+          "listings": 13,
+          "lon": 106.8399923,
+          "price": 13.4
+        },
+        {
+          "Area": "Cimahi",
+          "City": "Bandung",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.989444,
+          "listings": 7,
+          "lon": 107.509722,
+          "price": 11.6
+        },
+        {
+          "Area": "Cimanggis",
+          "City": "Depok",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.4163314,
+          "listings": 11,
+          "lon": 106.8977431,
+          "price": 11.9
+        },
+        {
+          "Area": "Cimanggu",
+          "City": "Bogor",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.5632169,
+          "listings": 2,
+          "lon": 106.6660249,
+          "price": 23.9
+        },
+        {
+          "Area": "Cimenyan",
+          "City": "Bandung",
+          "fill": [
+            255,
+            252,
+            0,
+            220
+          ],
+          "lat": -6.8799677,
+          "listings": 2,
+          "lon": 107.6638481,
+          "price": 4.8
+        },
+        {
+          "Area": "Cinangka",
+          "City": "Depok",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.3671774,
+          "listings": 2,
+          "lon": 106.7573148,
+          "price": 11.1
+        },
+        {
+          "Area": "Cinere",
+          "City": "Depok",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.3325074,
+          "listings": 22,
+          "lon": 106.7892478,
+          "price": 16.4
+        },
+        {
+          "Area": "Cipayung",
+          "City": "Depok",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.4317226,
+          "listings": 6,
+          "lon": 106.8025201,
+          "price": 9.8
+        },
+        {
+          "Area": "Cipayung",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.3293992,
+          "listings": 7,
+          "lon": 106.9037389,
+          "price": 11.2
+        },
+        {
+          "Area": "Cipedak",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.3544097,
+          "listings": 1,
+          "lon": 106.8023899,
+          "price": 15.8
+        },
+        {
+          "Area": "Cipete",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            205,
+            0,
+            220
+          ],
+          "lat": -6.2783596,
+          "listings": 5,
+          "lon": 106.7973159,
+          "price": 38.0
+        },
+        {
+          "Area": "Cipinang",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.213765,
+          "listings": 4,
+          "lon": 106.8848573,
+          "price": 19.3
+        },
+        {
+          "Area": "Cipondoh",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.1835184,
+          "listings": 2,
+          "lon": 106.6888428,
+          "price": 15.6
+        },
+        {
+          "Area": "Ciputat",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.3110779,
+          "listings": 6,
+          "lon": 106.7184109,
+          "price": 16.9
+        },
+        {
+          "Area": "Ciputat Timur",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.2979529,
+          "listings": 6,
+          "lon": 106.7575824,
+          "price": 15.0
+        },
+        {
+          "Area": "Ciracas",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.3296346,
+          "listings": 9,
+          "lon": 106.8766039,
+          "price": 14.0
+        },
+        {
+          "Area": "Cirendeu",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.289906,
+          "listings": 3,
+          "lon": 106.7687136,
+          "price": 16.9
+        },
+        {
+          "Area": "Citayam",
+          "City": "Depok",
+          "fill": [
+            255,
+            249,
+            0,
+            220
+          ],
+          "lat": -6.4488237,
+          "listings": 8,
+          "lon": 106.8023619,
+          "price": 6.8
+        },
+        {
+          "Area": "Citeureup",
+          "City": "Bogor",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.5195823,
+          "listings": 1,
+          "lon": 106.8928358,
+          "price": 17.9
+        },
+        {
+          "Area": "Citra Garden",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.1738478,
+          "listings": 9,
+          "lon": 106.7007909,
+          "price": 16.7
+        },
+        {
+          "Area": "Citra Grand",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.2248852,
+          "listings": 5,
+          "lon": 106.8247329,
+          "price": 20.4
+        },
+        {
+          "Area": "Citragrand",
+          "City": "Semarang",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -7.0368424,
+          "listings": 2,
+          "lon": 110.4569691,
+          "price": 12.8
+        },
+        {
+          "Area": "Citraland",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -7.2874299,
+          "listings": 13,
+          "lon": 112.6408969,
+          "price": 18.7
+        },
+        {
+          "Area": "Ciumbuleuit",
+          "City": "Bandung",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.8664363,
+          "listings": 2,
+          "lon": 107.6048592,
+          "price": 16.1
+        },
+        {
+          "Area": "Condet",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.2764268,
+          "listings": 3,
+          "lon": 106.8517227,
+          "price": 16.4
+        },
+        {
+          "Area": "Dago",
+          "City": "Bandung",
+          "fill": [
+            255,
+            224,
+            0,
+            220
+          ],
+          "lat": -6.8750079,
+          "listings": 3,
+          "lon": 107.6159521,
+          "price": 24.8
+        },
+        {
+          "Area": "Dago Pakar",
+          "City": "Bandung",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.8709595,
+          "listings": 2,
+          "lon": 107.6314561,
+          "price": 20.6
+        },
+        {
+          "Area": "Depok I",
+          "City": "Depok",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -7.7563354,
+          "listings": 1,
+          "lon": 110.380118,
+          "price": 8.6
+        },
+        {
+          "Area": "Depok II",
+          "City": "Depok",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -7.7563354,
+          "listings": 4,
+          "lon": 110.380118,
+          "price": 14.0
+        },
+        {
+          "Area": "Dukuh Pakis",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -7.2930239,
+          "listings": 1,
+          "lon": 112.6951254,
+          "price": 18.7
+        },
+        {
+          "Area": "Duren Sawit",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.2341378,
+          "listings": 10,
+          "lon": 106.9192472,
+          "price": 14.1
+        },
+        {
+          "Area": "Duri Kepa",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.1763875,
+          "listings": 4,
+          "lon": 106.7736932,
+          "price": 16.9
+        },
+        {
+          "Area": "Duri Kosambi",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.1688734,
+          "listings": 1,
+          "lon": 106.7207928,
+          "price": 11.2
+        },
+        {
+          "Area": "Duta Garden",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1462697,
+          "listings": 1,
+          "lon": 106.6811515,
+          "price": 14.2
+        },
+        {
+          "Area": "Gading Serpong",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.2541864,
+          "listings": 19,
+          "lon": 106.6324157,
+          "price": 22.5
+        },
+        {
+          "Area": "Gading Serpong Cluster Bohemia",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 17.4
+        },
+        {
+          "Area": "Gading Serpong Pondok Hijau Golf",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 3,
+          "lon": NaN,
+          "price": 19.7
+        },
+        {
+          "Area": "Gajah Mungkur",
+          "City": "Semarang",
+          "fill": [
+            255,
+            203,
+            0,
+            220
+          ],
+          "lat": -7.0099071,
+          "listings": 2,
+          "lon": 110.4053851,
+          "price": 39.3
+        },
+        {
+          "Area": "Galaxy",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.2759234,
+          "listings": 3,
+          "lon": 106.9736803,
+          "price": 12.2
+        },
+        {
+          "Area": "Gambir",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            139,
+            0,
+            220
+          ],
+          "lat": -6.1766553,
+          "listings": 1,
+          "lon": 106.8306473,
+          "price": 85.2
+        },
+        {
+          "Area": "Gandaria",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            215,
+            0,
+            220
+          ],
+          "lat": -6.2450525,
+          "listings": 3,
+          "lon": 106.7883289,
+          "price": 30.9
+        },
+        {
+          "Area": "Gandul",
+          "City": "Depok",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.3399792,
+          "listings": 1,
+          "lon": 106.7930194,
+          "price": 9.6
+        },
+        {
+          "Area": "Gatot Subroto",
+          "City": "Bandung",
+          "fill": [
+            255,
+            216,
+            0,
+            220
+          ],
+          "lat": -6.9236007,
+          "listings": 1,
+          "lon": 107.6239539,
+          "price": 30.0
+        },
+        {
+          "Area": "Gayamsari",
+          "City": "Semarang",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.977976,
+          "listings": 1,
+          "lon": 110.4462725,
+          "price": 20.0
+        },
+        {
+          "Area": "Gayungan",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            249,
+            0,
+            220
+          ],
+          "lat": -7.3307839,
+          "listings": 1,
+          "lon": 112.7257892,
+          "price": 6.7
+        },
+        {
+          "Area": "Geger Kalong",
+          "City": "Bandung",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.8689008,
+          "listings": 3,
+          "lon": 107.5868817,
+          "price": 11.8
+        },
+        {
+          "Area": "Glodok",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.1880369,
+          "listings": 1,
+          "lon": 106.8244522,
+          "price": 13.3
+        },
+        {
+          "Area": "Golf Island",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.0868667,
+          "listings": 3,
+          "lon": 106.7485425,
+          "price": 19.1
+        },
+        {
+          "Area": "Graha",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -7.2702376,
+          "listings": 4,
+          "lon": 112.7511751,
+          "price": 23.7
+        },
+        {
+          "Area": "Graha Padma",
+          "City": "Semarang",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.9737301,
+          "listings": 2,
+          "lon": 110.36604,
+          "price": 18.9
+        },
+        {
+          "Area": "Graha Raya",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.2448725,
+          "listings": 5,
+          "lon": 106.6727918,
+          "price": 20.0
+        },
+        {
+          "Area": "Grand Wisata",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.2910272,
+          "listings": 2,
+          "lon": 107.0453415,
+          "price": 17.0
+        },
+        {
+          "Area": "Green Lake City",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.1774769,
+          "listings": 8,
+          "lon": 106.71127,
+          "price": 19.5
+        },
+        {
+          "Area": "Green Ville",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1657795,
+          "listings": 1,
+          "lon": 106.771951,
+          "price": 14.3
+        },
+        {
+          "Area": "Green garden",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.1630598,
+          "listings": 3,
+          "lon": 106.7634935,
+          "price": 20.0
+        },
+        {
+          "Area": "Grogol",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.162071,
+          "listings": 1,
+          "lon": 106.7888748,
+          "price": 22.3
+        },
+        {
+          "Area": "Gubeng",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -7.2792947,
+          "listings": 1,
+          "lon": 112.7566645,
+          "price": 11.0
+        },
+        {
+          "Area": "Gudang Peluru",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2286575,
+          "listings": 1,
+          "lon": 106.862256,
+          "price": 15.7
+        },
+        {
+          "Area": "Guntur",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            202,
+            0,
+            220
+          ],
+          "lat": -6.2083826,
+          "listings": 1,
+          "lon": 106.8335573,
+          "price": 40.0
+        },
+        {
+          "Area": "Gunung Sahari",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -6.1611974,
+          "listings": 2,
+          "lon": 106.8423541,
+          "price": 22.0
+        },
+        {
+          "Area": "Gunung Sindur",
+          "City": "Bogor",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3880687,
+          "listings": 3,
+          "lon": 106.6919398,
+          "price": 12.9
+        },
+        {
+          "Area": "Gununganyar",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -7.3371756,
+          "listings": 1,
+          "lon": 112.8036477,
+          "price": 23.3
+        },
+        {
+          "Area": "Harapan Baru",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.2126605,
+          "listings": 1,
+          "lon": 107.021187,
+          "price": 10.0
+        },
+        {
+          "Area": "Harapan Indah",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.1878337,
+          "listings": 3,
+          "lon": 106.9758185,
+          "price": 17.1
+        },
+        {
+          "Area": "Harjamukti",
+          "City": "Depok",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.3738926,
+          "listings": 1,
+          "lon": 106.8956698,
+          "price": 19.7
+        },
+        {
+          "Area": "Harmoni",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1661975,
+          "listings": 2,
+          "lon": 106.8203827,
+          "price": 14.3
+        },
+        {
+          "Area": "Holis Cigondewah",
+          "City": "Bandung",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.9428129,
+          "listings": 1,
+          "lon": 107.5618757,
+          "price": 9.0
+        },
+        {
+          "Area": "Intercon",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            222,
+            0,
+            220
+          ],
+          "lat": -6.1977554,
+          "listings": 2,
+          "lon": 106.747824,
+          "price": 26.0
+        },
+        {
+          "Area": "Jagakarsa",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.3301011,
+          "listings": 6,
+          "lon": 106.8222371,
+          "price": 20.9
+        },
+        {
+          "Area": "Jagir",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -7.3058685,
+          "listings": 1,
+          "lon": 112.7424765,
+          "price": 11.4
+        },
+        {
+          "Area": "Jaka Sampurna",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.2488903,
+          "listings": 1,
+          "lon": 106.9628901,
+          "price": 10.9
+        },
+        {
+          "Area": "Jakarta Garden City",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.1694223,
+          "listings": 5,
+          "lon": 106.9560987,
+          "price": 21.1
+        },
+        {
+          "Area": "Jambangan",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -7.3216981,
+          "listings": 1,
+          "lon": 112.7160173,
+          "price": 14.4
+        },
+        {
+          "Area": "Jati Asih",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.2932432,
+          "listings": 2,
+          "lon": 106.9598831,
+          "price": 7.6
+        },
+        {
+          "Area": "Jatibening",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.261941,
+          "listings": 5,
+          "lon": 106.9392826,
+          "price": 12.4
+        },
+        {
+          "Area": "Jatikramat",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.276199,
+          "listings": 1,
+          "lon": 106.9419943,
+          "price": 12.0
+        },
+        {
+          "Area": "Jatinegara",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.2149252,
+          "listings": 1,
+          "lon": 106.8703394,
+          "price": 9.8
+        },
+        {
+          "Area": "Jatiwaringin",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.2724577,
+          "listings": 3,
+          "lon": 106.9147359,
+          "price": 7.7
+        },
+        {
+          "Area": "Jatiwaringin",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.2441863,
+          "listings": 1,
+          "lon": 106.8998911,
+          "price": 22.9
+        },
+        {
+          "Area": "Jatiwarna",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.3098164,
+          "listings": 2,
+          "lon": 106.9319108,
+          "price": 11.2
+        },
+        {
+          "Area": "Jembatan Dua",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.14327,
+          "listings": 1,
+          "lon": 106.7935204,
+          "price": 8.1
+        },
+        {
+          "Area": "Jemursari",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -7.3289915,
+          "listings": 1,
+          "lon": 112.731446,
+          "price": 11.3
+        },
+        {
+          "Area": "Joglo",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.219017,
+          "listings": 9,
+          "lon": 106.7383023,
+          "price": 19.7
+        },
+        {
+          "Area": "Jonggol",
+          "City": "Bogor",
+          "fill": [
+            255,
+            252,
+            0,
+            220
+          ],
+          "lat": -6.5031059,
+          "listings": 2,
+          "lon": 107.0451949,
+          "price": 4.9
+        },
+        {
+          "Area": "Kademangan",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            203,
+            0,
+            220
+          ],
+          "lat": -6.3356208,
+          "listings": 1,
+          "lon": 106.6674081,
+          "price": 39.8
+        },
+        {
+          "Area": "Kalibanteng kidul",
+          "City": "Semarang",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.9909978,
+          "listings": 1,
+          "lon": 110.383427,
+          "price": 7.8
+        },
+        {
+          "Area": "Kalibata",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            224,
+            0,
+            220
+          ],
+          "lat": -6.265332,
+          "listings": 3,
+          "lon": 106.8351642,
+          "price": 24.8
+        },
+        {
+          "Area": "Kalicari",
+          "City": "Semarang",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.9951777,
+          "listings": 1,
+          "lon": 110.4559599,
+          "price": 10.4
+        },
+        {
+          "Area": "Kalideres",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.1370058,
+          "listings": 10,
+          "lon": 106.7015938,
+          "price": 18.9
+        },
+        {
+          "Area": "Kalisari",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3360796,
+          "listings": 3,
+          "lon": 106.8529734,
+          "price": 12.3
+        },
+        {
+          "Area": "Kapten Tendean",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            145,
+            0,
+            220
+          ],
+          "lat": -6.240906,
+          "listings": 1,
+          "lon": 106.8266042,
+          "price": 80.8
+        },
+        {
+          "Area": "Karang Tengah",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.2102231,
+          "listings": 1,
+          "lon": 106.7096489,
+          "price": 16.4
+        },
+        {
+          "Area": "Karangpilang",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.3360779,
+          "listings": 4,
+          "lon": 112.6843187,
+          "price": 13.3
+        },
+        {
+          "Area": "Karawaci",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1828538,
+          "listings": 1,
+          "lon": 106.6178524,
+          "price": 13.9
+        },
+        {
+          "Area": "Karet Tengsin",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            0,
+            0,
+            220
+          ],
+          "lat": -6.2080309,
+          "listings": 1,
+          "lon": 106.8169514,
+          "price": 183.3
+        },
+        {
+          "Area": "Katapang",
+          "City": "Bandung",
+          "fill": [
+            255,
+            251,
+            0,
+            220
+          ],
+          "lat": -7.0099447,
+          "listings": 2,
+          "lon": 107.5507035,
+          "price": 5.4
+        },
+        {
+          "Area": "Katulampa",
+          "City": "Bogor",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.6152261,
+          "listings": 1,
+          "lon": 106.8280274,
+          "price": 18.9
+        },
+        {
+          "Area": "Kayu Putih",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            223,
+            0,
+            220
+          ],
+          "lat": -6.1781625,
+          "listings": 4,
+          "lon": 106.884318,
+          "price": 25.1
+        },
+        {
+          "Area": "Kayuringin Jaya",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.2479999,
+          "listings": 1,
+          "lon": 106.9872051,
+          "price": 8.9
+        },
+        {
+          "Area": "Kebayoran Baru",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            142,
+            0,
+            220
+          ],
+          "lat": -6.2431637,
+          "listings": 20,
+          "lon": 106.7998503,
+          "price": 83.1
+        },
+        {
+          "Area": "Kebayoran Lama",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            183,
+            0,
+            220
+          ],
+          "lat": -6.2491277,
+          "listings": 3,
+          "lon": 106.7777818,
+          "price": 53.7
+        },
+        {
+          "Area": "Kebon Jeruk",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.192572,
+          "listings": 5,
+          "lon": 106.7697255,
+          "price": 22.7
+        },
+        {
+          "Area": "Kebon Kacang",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.1906091,
+          "listings": 1,
+          "lon": 106.8157652,
+          "price": 18.0
+        },
+        {
+          "Area": "Kebon Sirih",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            210,
+            0,
+            220
+          ],
+          "lat": -6.184971,
+          "listings": 1,
+          "lon": 106.829893,
+          "price": 34.5
+        },
+        {
+          "Area": "Kebraon",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -7.3311928,
+          "listings": 3,
+          "lon": 112.7022273,
+          "price": 15.0
+        },
+        {
+          "Area": "Kedung Baruk",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -7.3158432,
+          "listings": 1,
+          "lon": 112.7766453,
+          "price": 17.5
+        },
+        {
+          "Area": "Kelapa Dua",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.239801,
+          "listings": 1,
+          "lon": 106.6144351,
+          "price": 17.0
+        },
+        {
+          "Area": "Kelapa Gading",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.1599379,
+          "listings": 36,
+          "lon": 106.9024826,
+          "price": 20.9
+        },
+        {
+          "Area": "Kemang",
+          "City": "Bogor",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -6.5031389,
+          "listings": 4,
+          "lon": 106.7351233,
+          "price": 21.8
+        },
+        {
+          "Area": "Kemang",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            196,
+            0,
+            220
+          ],
+          "lat": -6.2611108,
+          "listings": 16,
+          "lon": 106.8153262,
+          "price": 44.7
+        },
+        {
+          "Area": "Kemanggisan",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.1890082,
+          "listings": 3,
+          "lon": 106.7900595,
+          "price": 24.2
+        },
+        {
+          "Area": "Kemayoran",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.1617033,
+          "listings": 12,
+          "lon": 106.8414012,
+          "price": 17.8
+        },
+        {
+          "Area": "Kembangan",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -6.191356,
+          "listings": 5,
+          "lon": 106.7405871,
+          "price": 21.5
+        },
+        {
+          "Area": "Kenjeran",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -7.22023,
+          "listings": 6,
+          "lon": 112.771611,
+          "price": 16.5
+        },
+        {
+          "Area": "Kepa Duri",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.1624387,
+          "listings": 1,
+          "lon": 106.7751149,
+          "price": 12.9
+        },
+        {
+          "Area": "Keputih",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -7.295096,
+          "listings": 1,
+          "lon": 112.7927717,
+          "price": 22.9
+        },
+        {
+          "Area": "Ketintang",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -7.3167838,
+          "listings": 1,
+          "lon": 112.7291732,
+          "price": 7.8
+        },
+        {
+          "Area": "Kiaracondong",
+          "City": "Bandung",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.9247499,
+          "listings": 1,
+          "lon": 107.6462773,
+          "price": 12.9
+        },
+        {
+          "Area": "Klender",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.2133188,
+          "listings": 1,
+          "lon": 106.8994133,
+          "price": 12.5
+        },
+        {
+          "Area": "Koja",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -6.12075,
+          "listings": 1,
+          "lon": 106.9073669,
+          "price": 9.0
+        },
+        {
+          "Area": "Kopo",
+          "City": "Bandung",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.9378573,
+          "listings": 3,
+          "lon": 107.5853876,
+          "price": 11.5
+        },
+        {
+          "Area": "Kopo Permai",
+          "City": "Bandung",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.9671286,
+          "listings": 1,
+          "lon": 107.5865685,
+          "price": 9.4
+        },
+        {
+          "Area": "Kota Baru Parahyangan",
+          "City": "Bandung",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.8671183,
+          "listings": 17,
+          "lon": 107.4679452,
+          "price": 24.1
+        },
+        {
+          "Area": "Kota Wisata",
+          "City": "Bogor",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.3650704,
+          "listings": 13,
+          "lon": 106.9614047,
+          "price": 13.1
+        },
+        {
+          "Area": "Kota Wisata",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.3725496,
+          "listings": 5,
+          "lon": 106.9007631,
+          "price": 14.0
+        },
+        {
+          "Area": "Kramat",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            189,
+            0,
+            220
+          ],
+          "lat": -6.1936203,
+          "listings": 3,
+          "lon": 106.8565119,
+          "price": 49.7
+        },
+        {
+          "Area": "Kramat Jati",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.2749122,
+          "listings": 3,
+          "lon": 106.8624912,
+          "price": 14.9
+        },
+        {
+          "Area": "Kranji",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.2245133,
+          "listings": 1,
+          "lon": 106.9798267,
+          "price": 8.0
+        },
+        {
+          "Area": "Kreo",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            219,
+            0,
+            220
+          ],
+          "lat": -6.2300626,
+          "listings": 1,
+          "lon": 106.7398659,
+          "price": 28.1
+        },
+        {
+          "Area": "Krukut",
+          "City": "Depok",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.3601471,
+          "listings": 1,
+          "lon": 106.7909308,
+          "price": 15.0
+        },
+        {
+          "Area": "Kukusan",
+          "City": "Depok",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3660476,
+          "listings": 1,
+          "lon": 106.8181559,
+          "price": 12.3
+        },
+        {
+          "Area": "Kutisari",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -7.3357576,
+          "listings": 1,
+          "lon": 112.7486775,
+          "price": 15.2
+        },
+        {
+          "Area": "Lakarsantri",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.305263,
+          "listings": 1,
+          "lon": 112.6468121,
+          "price": 13.3
+        },
+        {
+          "Area": "Lamper",
+          "City": "Semarang",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -7.0074811,
+          "listings": 2,
+          "lon": 110.4365846,
+          "price": 9.8
+        },
+        {
+          "Area": "Larangan",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.2381737,
+          "listings": 1,
+          "lon": 106.7331743,
+          "price": 11.1
+        },
+        {
+          "Area": "Lebak Bulus",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.3025678,
+          "listings": 10,
+          "lon": 106.7803539,
+          "price": 22.8
+        },
+        {
+          "Area": "Legenda Wisata",
+          "City": "Bogor",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.4013947,
+          "listings": 1,
+          "lon": 106.9467247,
+          "price": 12.5
+        },
+        {
+          "Area": "Legenda Wisata",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 2,
+          "lon": NaN,
+          "price": 13.1
+        },
+        {
+          "Area": "Legok",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3024829,
+          "listings": 1,
+          "lon": 106.5746584,
+          "price": 12.7
+        },
+        {
+          "Area": "Lembang",
+          "City": "Bandung",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.8354546,
+          "listings": 2,
+          "lon": 107.6907193,
+          "price": 14.0
+        },
+        {
+          "Area": "Limo",
+          "City": "Depok",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.36613,
+          "listings": 5,
+          "lon": 106.7823401,
+          "price": 13.7
+        },
+        {
+          "Area": "Lippo Karawaci",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.2272919,
+          "listings": 3,
+          "lon": 106.6068776,
+          "price": 13.6
+        },
+        {
+          "Area": "Lubang Buaya",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.2928737,
+          "listings": 3,
+          "lon": 106.9030865,
+          "price": 17.2
+        },
+        {
+          "Area": "Majalaya",
+          "City": "Bandung",
+          "fill": [
+            255,
+            254,
+            0,
+            220
+          ],
+          "lat": -7.0478982,
+          "listings": 1,
+          "lon": 107.7592616,
+          "price": 3.3
+        },
+        {
+          "Area": "Majapahit",
+          "City": "Semarang",
+          "fill": [
+            255,
+            184,
+            0,
+            220
+          ],
+          "lat": -7.0109052,
+          "listings": 1,
+          "lon": 110.4824022,
+          "price": 52.9
+        },
+        {
+          "Area": "Mampang Prapatan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            184,
+            0,
+            220
+          ],
+          "lat": -6.2508944,
+          "listings": 1,
+          "lon": 106.8230222,
+          "price": 53.3
+        },
+        {
+          "Area": "Mangga Besar",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            184,
+            0,
+            220
+          ],
+          "lat": -6.1498037,
+          "listings": 1,
+          "lon": 106.8269826,
+          "price": 53.3
+        },
+        {
+          "Area": "Manyar",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -7.2805497,
+          "listings": 5,
+          "lon": 112.7709385,
+          "price": 20.8
+        },
+        {
+          "Area": "Manyaran",
+          "City": "Semarang",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -7.0059688,
+          "listings": 2,
+          "lon": 110.3845005,
+          "price": 16.9
+        },
+        {
+          "Area": "Margaasih",
+          "City": "Bandung",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.9309792,
+          "listings": 1,
+          "lon": 107.5421506,
+          "price": 10.5
+        },
+        {
+          "Area": "Margahayu",
+          "City": "Bandung",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.9716176,
+          "listings": 1,
+          "lon": 107.584734,
+          "price": 16.4
+        },
+        {
+          "Area": "Margonda",
+          "City": "Depok",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.3769356,
+          "listings": 1,
+          "lon": 106.8343097,
+          "price": 21.2
+        },
+        {
+          "Area": "Matraman",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.2125672,
+          "listings": 4,
+          "lon": 106.8597528,
+          "price": 19.4
+        },
+        {
+          "Area": "Mayjen Sungkono",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -7.2919666,
+          "listings": 1,
+          "lon": 112.7208563,
+          "price": 15.0
+        },
+        {
+          "Area": "Medan Amplas",
+          "City": "Medan",
+          "fill": [
+            255,
+            251,
+            0,
+            220
+          ],
+          "lat": 3.5393532,
+          "listings": 3,
+          "lon": 98.71438,
+          "price": 5.7
+        },
+        {
+          "Area": "Medan Area",
+          "City": "Medan",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": 3.581601,
+          "listings": 3,
+          "lon": 98.7003985,
+          "price": 12.2
+        },
+        {
+          "Area": "Medan Barat",
+          "City": "Medan",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": 3.608776,
+          "listings": 1,
+          "lon": 98.6666469,
+          "price": 8.1
+        },
+        {
+          "Area": "Medan Baru",
+          "City": "Medan",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": 3.5658694,
+          "listings": 1,
+          "lon": 98.6578377,
+          "price": 13.6
+        },
+        {
+          "Area": "Medan Denai",
+          "City": "Medan",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": 3.5700836,
+          "listings": 3,
+          "lon": 98.717172,
+          "price": 9.6
+        },
+        {
+          "Area": "Medan Helvetia",
+          "City": "Medan",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": 3.6074333,
+          "listings": 13,
+          "lon": 98.6319195,
+          "price": 7.3
+        },
+        {
+          "Area": "Medan Johor",
+          "City": "Medan",
+          "fill": [
+            255,
+            249,
+            0,
+            220
+          ],
+          "lat": 3.5285147,
+          "listings": 26,
+          "lon": 98.6714912,
+          "price": 7.1
+        },
+        {
+          "Area": "Medan Kota",
+          "City": "Medan",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": 3.5730023,
+          "listings": 6,
+          "lon": 98.6889176,
+          "price": 9.5
+        },
+        {
+          "Area": "Medan Marelan",
+          "City": "Medan",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": 3.7156414,
+          "listings": 5,
+          "lon": 98.6559611,
+          "price": 8.6
+        },
+        {
+          "Area": "Medan Perjuangan",
+          "City": "Medan",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": 3.6038694,
+          "listings": 6,
+          "lon": 98.688834,
+          "price": 10.2
+        },
+        {
+          "Area": "Medan Petisah",
+          "City": "Medan",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": 3.5926917,
+          "listings": 5,
+          "lon": 98.658035,
+          "price": 7.5
+        },
+        {
+          "Area": "Medan Polonia",
+          "City": "Medan",
+          "fill": [
+            255,
+            215,
+            0,
+            220
+          ],
+          "lat": 3.562642,
+          "listings": 2,
+          "lon": 98.6747301,
+          "price": 31.1
+        },
+        {
+          "Area": "Medan Satria",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.1806239,
+          "listings": 1,
+          "lon": 106.9740624,
+          "price": 10.9
+        },
+        {
+          "Area": "Medan Selayang",
+          "City": "Medan",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": 3.5528957,
+          "listings": 7,
+          "lon": 98.6295128,
+          "price": 9.7
+        },
+        {
+          "Area": "Medan Sunggal",
+          "City": "Medan",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": 3.583445,
+          "listings": 13,
+          "lon": 98.6321404,
+          "price": 8.9
+        },
+        {
+          "Area": "Medan Tembung",
+          "City": "Medan",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": 3.5941256,
+          "listings": 8,
+          "lon": 98.7147126,
+          "price": 7.4
+        },
+        {
+          "Area": "Medan Timur",
+          "City": "Medan",
+          "fill": [
+            255,
+            249,
+            0,
+            220
+          ],
+          "lat": 3.6140233,
+          "listings": 6,
+          "lon": 98.6794621,
+          "price": 6.8
+        },
+        {
+          "Area": "Medan Tuntungan",
+          "City": "Medan",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": 3.5151944,
+          "listings": 4,
+          "lon": 98.6126602,
+          "price": 11.7
+        },
+        {
+          "Area": "Mega Kuningan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            202,
+            0,
+            220
+          ],
+          "lat": -6.2294943,
+          "listings": 1,
+          "lon": 106.8250937,
+          "price": 40.0
+        },
+        {
+          "Area": "Menganti",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -7.3098232,
+          "listings": 5,
+          "lon": 112.6783396,
+          "price": 10.8
+        },
+        {
+          "Area": "Menteng",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            146,
+            0,
+            220
+          ],
+          "lat": -6.1950265,
+          "listings": 27,
+          "lon": 106.8322242,
+          "price": 80.0
+        },
+        {
+          "Area": "Menteng Dalam",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.2320512,
+          "listings": 1,
+          "lon": 106.8409966,
+          "price": 18.6
+        },
+        {
+          "Area": "Meruya",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.19129,
+          "listings": 6,
+          "lon": 106.747995,
+          "price": 17.5
+        },
+        {
+          "Area": "Metland Puri",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 6,
+          "lon": NaN,
+          "price": 21.5
+        },
+        {
+          "Area": "Mijen",
+          "City": "Semarang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.0521825,
+          "listings": 1,
+          "lon": 110.3196079,
+          "price": 13.0
+        },
+        {
+          "Area": "Moch Toha",
+          "City": "Bandung",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 19.8
+        },
+        {
+          "Area": "Muara Karang",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.1166622,
+          "listings": 8,
+          "lon": 106.7786307,
+          "price": 21.1
+        },
+        {
+          "Area": "Mulyorejo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -7.2679773,
+          "listings": 4,
+          "lon": 112.793519,
+          "price": 18.6
+        },
+        {
+          "Area": "Mulyosari",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -7.2605417,
+          "listings": 5,
+          "lon": 112.7987569,
+          "price": 11.9
+        },
+        {
+          "Area": "Mustikajaya",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.2965187,
+          "listings": 3,
+          "lon": 107.0343042,
+          "price": 11.0
+        },
+        {
+          "Area": "Ngagel",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -7.290469,
+          "listings": 1,
+          "lon": 112.7451258,
+          "price": 21.8
+        },
+        {
+          "Area": "Ngaliyan",
+          "City": "Semarang",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -7.0008457,
+          "listings": 4,
+          "lon": 110.336524,
+          "price": 7.3
+        },
+        {
+          "Area": "Nginden",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -7.3034205,
+          "listings": 1,
+          "lon": 112.7669354,
+          "price": 12.9
+        },
+        {
+          "Area": "Padalarang",
+          "City": "Bandung",
+          "fill": [
+            255,
+            216,
+            0,
+            220
+          ],
+          "lat": -6.8422655,
+          "listings": 1,
+          "lon": 107.4969093,
+          "price": 30.1
+        },
+        {
+          "Area": "Padasuka",
+          "City": "Bandung",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.9036677,
+          "listings": 2,
+          "lon": 107.6469704,
+          "price": 13.4
+        },
+        {
+          "Area": "Pagedangan",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.2974182,
+          "listings": 1,
+          "lon": 106.6226601,
+          "price": 12.1
+        },
+        {
+          "Area": "Pajajaran",
+          "City": "Bandung",
+          "fill": [
+            255,
+            224,
+            0,
+            220
+          ],
+          "lat": -6.8995682,
+          "listings": 1,
+          "lon": 107.5904563,
+          "price": 24.6
+        },
+        {
+          "Area": "Pajajaran",
+          "City": "Bogor",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.6161058,
+          "listings": 5,
+          "lon": 106.821831,
+          "price": 22.4
+        },
+        {
+          "Area": "Pakal",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -7.2258253,
+          "listings": 1,
+          "lon": 112.6157882,
+          "price": 12.5
+        },
+        {
+          "Area": "Pakuwon",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            214,
+            0,
+            220
+          ],
+          "lat": -7.28906,
+          "listings": 1,
+          "lon": 112.6756078,
+          "price": 32.1
+        },
+        {
+          "Area": "Pakuwon City",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -7.2746047,
+          "listings": 3,
+          "lon": 112.8104418,
+          "price": 21.3
+        },
+        {
+          "Area": "Pakuwon Indah",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -7.2926206,
+          "listings": 1,
+          "lon": 112.6655889,
+          "price": 22.3
+        },
+        {
+          "Area": "Pamulang",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.3332997,
+          "listings": 9,
+          "lon": 106.7226721,
+          "price": 12.9
+        },
+        {
+          "Area": "Pancoran Mas",
+          "City": "Depok",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.3969655,
+          "listings": 2,
+          "lon": 106.8014577,
+          "price": 11.1
+        },
+        {
+          "Area": "Pangkalan Jati",
+          "City": "Depok",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.320355,
+          "listings": 1,
+          "lon": 106.7836877,
+          "price": 19.9
+        },
+        {
+          "Area": "Panglima Polim",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            165,
+            0,
+            220
+          ],
+          "lat": -6.2409311,
+          "listings": 1,
+          "lon": 106.7978644,
+          "price": 66.7
+        },
+        {
+          "Area": "Pantai Indah Kapuk",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            214,
+            0,
+            220
+          ],
+          "lat": -6.1089154,
+          "listings": 39,
+          "lon": 106.7392466,
+          "price": 31.5
+        },
+        {
+          "Area": "Pantai Indah Kapuk 2",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            221,
+            0,
+            220
+          ],
+          "lat": -6.1089154,
+          "listings": 8,
+          "lon": 106.7392466,
+          "price": 26.5
+        },
+        {
+          "Area": "Pantai Mutiara",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            213,
+            0,
+            220
+          ],
+          "lat": -6.1011661,
+          "listings": 5,
+          "lon": 106.7952148,
+          "price": 32.5
+        },
+        {
+          "Area": "Parung",
+          "City": "Bogor",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.433113,
+          "listings": 3,
+          "lon": 106.7098639,
+          "price": 16.6
+        },
+        {
+          "Area": "Parung Panjang",
+          "City": "Bogor",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.3699811,
+          "listings": 5,
+          "lon": 106.554593,
+          "price": 14.9
+        },
+        {
+          "Area": "Pasar Baru",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            200,
+            0,
+            220
+          ],
+          "lat": -6.165709,
+          "listings": 1,
+          "lon": 106.8346417,
+          "price": 41.4
+        },
+        {
+          "Area": "Pasar Kemis",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.1610033,
+          "listings": 2,
+          "lon": 106.55981,
+          "price": 11.4
+        },
+        {
+          "Area": "Pasar Minggu",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            195,
+            0,
+            220
+          ],
+          "lat": -6.2833322,
+          "listings": 1,
+          "lon": 106.8448558,
+          "price": 45.0
+        },
+        {
+          "Area": "Pasir Kaliki",
+          "City": "Bandung",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.9058845,
+          "listings": 1,
+          "lon": 107.5975516,
+          "price": 22.9
+        },
+        {
+          "Area": "Pasteur",
+          "City": "Bandung",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.8911652,
+          "listings": 6,
+          "lon": 107.6014846,
+          "price": 14.5
+        },
+        {
+          "Area": "Patal Senayan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            173,
+            0,
+            220
+          ],
+          "lat": -6.2186486,
+          "listings": 2,
+          "lon": 106.7922718,
+          "price": 61.1
+        },
+        {
+          "Area": "Pedurungan",
+          "City": "Semarang",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -7.0011889,
+          "listings": 9,
+          "lon": 110.4760628,
+          "price": 9.0
+        },
+        {
+          "Area": "Pejaten",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            221,
+            0,
+            220
+          ],
+          "lat": -6.2784107,
+          "listings": 4,
+          "lon": 106.8297531,
+          "price": 26.5
+        },
+        {
+          "Area": "Pekayon",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.2618166,
+          "listings": 2,
+          "lon": 106.9846826,
+          "price": 15.0
+        },
+        {
+          "Area": "Pengadegan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            218,
+            0,
+            220
+          ],
+          "lat": -6.2502308,
+          "listings": 1,
+          "lon": 106.8545672,
+          "price": 28.6
+        },
+        {
+          "Area": "Percetakan Negara",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.193319,
+          "listings": 2,
+          "lon": 106.8615034,
+          "price": 14.7
+        },
+        {
+          "Area": "Permata Buana",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            222,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 5,
+          "lon": NaN,
+          "price": 26.4
+        },
+        {
+          "Area": "Permata Hijau",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            176,
+            0,
+            220
+          ],
+          "lat": -6.2214188,
+          "listings": 2,
+          "lon": 106.7832234,
+          "price": 58.4
+        },
+        {
+          "Area": "Petojo",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            206,
+            0,
+            220
+          ],
+          "lat": -6.169989,
+          "listings": 2,
+          "lon": 106.8170022,
+          "price": 37.4
+        },
+        {
+          "Area": "Pluit",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.1097837,
+          "listings": 6,
+          "lon": 106.7856638,
+          "price": 19.4
+        },
+        {
+          "Area": "Pondok Aren",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2665205,
+          "listings": 4,
+          "lon": 106.7149851,
+          "price": 15.2
+        },
+        {
+          "Area": "Pondok Bambu",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.2353305,
+          "listings": 3,
+          "lon": 106.9014511,
+          "price": 19.2
+        },
+        {
+          "Area": "Pondok Indah",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            191,
+            0,
+            220
+          ],
+          "lat": -6.2756433,
+          "listings": 28,
+          "lon": 106.7828144,
+          "price": 48.1
+        },
+        {
+          "Area": "Pondok Kelapa",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.2422972,
+          "listings": 16,
+          "lon": 106.9333134,
+          "price": 16.8
+        },
+        {
+          "Area": "Pondok Kopi",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.2176591,
+          "listings": 1,
+          "lon": 106.9401833,
+          "price": 7.5
+        },
+        {
+          "Area": "Pondok Labu",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -6.3091437,
+          "listings": 1,
+          "lon": 106.7979382,
+          "price": 22.0
+        },
+        {
+          "Area": "Pondok Pucung",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.2148653,
+          "listings": 1,
+          "lon": 106.7021958,
+          "price": 23.1
+        },
+        {
+          "Area": "Pondok Ranggon",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.3567077,
+          "listings": 1,
+          "lon": 106.905687,
+          "price": 10.0
+        },
+        {
+          "Area": "Pondokmelati",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 13.0
+        },
+        {
+          "Area": "Pudak Payung",
+          "City": "Semarang",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -7.0913168,
+          "listings": 1,
+          "lon": 110.4167353,
+          "price": 8.2
+        },
+        {
+          "Area": "Pulo Asem",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.1933403,
+          "listings": 1,
+          "lon": 106.8946936,
+          "price": 15.8
+        },
+        {
+          "Area": "Pulogebang",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.2117281,
+          "listings": 1,
+          "lon": 106.9512437,
+          "price": 20.5
+        },
+        {
+          "Area": "Pulomas",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            220,
+            0,
+            220
+          ],
+          "lat": -6.1773105,
+          "listings": 5,
+          "lon": 106.8933929,
+          "price": 27.2
+        },
+        {
+          "Area": "Puncak",
+          "City": "Bogor",
+          "fill": [
+            255,
+            220,
+            0,
+            220
+          ],
+          "lat": -6.5531952,
+          "listings": 3,
+          "lon": 106.6835124,
+          "price": 27.3
+        },
+        {
+          "Area": "Puri Anjasmoro",
+          "City": "Semarang",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.9756974,
+          "listings": 2,
+          "lon": 110.3866102,
+          "price": 11.5
+        },
+        {
+          "Area": "Puri Indah",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.1861086,
+          "listings": 6,
+          "lon": 106.7501919,
+          "price": 20.4
+        },
+        {
+          "Area": "Puri Mansion",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.1821916,
+          "listings": 1,
+          "lon": 106.7258782,
+          "price": 23.3
+        },
+        {
+          "Area": "Radio Dalam",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            171,
+            0,
+            220
+          ],
+          "lat": -6.2521018,
+          "listings": 1,
+          "lon": 106.7911404,
+          "price": 62.0
+        },
+        {
+          "Area": "Raffles Hills",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 10.6
+        },
+        {
+          "Area": "Rancaekek",
+          "City": "Bandung",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.9648801,
+          "listings": 2,
+          "lon": 107.7559578,
+          "price": 11.6
+        },
+        {
+          "Area": "Rancamaya",
+          "City": "Bogor",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.6721783,
+          "listings": 1,
+          "lon": 106.8282255,
+          "price": 18.7
+        },
+        {
+          "Area": "Rancasari",
+          "City": "Bandung",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.9535356,
+          "listings": 2,
+          "lon": 107.6752098,
+          "price": 12.3
+        },
+        {
+          "Area": "Rangkapanjaya",
+          "City": "Depok",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 12.4
+        },
+        {
+          "Area": "Rawalumbu",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.2743153,
+          "listings": 2,
+          "lon": 107.0003803,
+          "price": 15.7
+        },
+        {
+          "Area": "Rawamangun",
+          "City": "Jakarta Timur",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.1948971,
+          "listings": 13,
+          "lon": 106.8828642,
+          "price": 20.9
+        },
+        {
+          "Area": "Regol",
+          "City": "Bandung",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.9395914,
+          "listings": 2,
+          "lon": 107.6137269,
+          "price": 12.5
+        },
+        {
+          "Area": "Resor Dago Pakar",
+          "City": "Bandung",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.8652249,
+          "listings": 1,
+          "lon": 107.6263476,
+          "price": 18.3
+        },
+        {
+          "Area": "Riau",
+          "City": "Bandung",
+          "fill": [
+            255,
+            143,
+            0,
+            220
+          ],
+          "lat": -6.9064588,
+          "listings": 3,
+          "lon": 107.6147342,
+          "price": 82.4
+        },
+        {
+          "Area": "Rungkut",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -7.3197324,
+          "listings": 14,
+          "lon": 112.7905362,
+          "price": 12.4
+        },
+        {
+          "Area": "SCBD",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            82,
+            0,
+            220
+          ],
+          "lat": -6.2265931,
+          "listings": 1,
+          "lon": 106.8095842,
+          "price": 125.7
+        },
+        {
+          "Area": "Salemba",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            211,
+            0,
+            220
+          ],
+          "lat": -6.1933591,
+          "listings": 1,
+          "lon": 106.8489224,
+          "price": 33.8
+        },
+        {
+          "Area": "Sambikerep",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -7.2776729,
+          "listings": 2,
+          "lon": 112.662054,
+          "price": 14.7
+        },
+        {
+          "Area": "Sampangan",
+          "City": "Semarang",
+          "fill": [
+            255,
+            246,
+            0,
+            220
+          ],
+          "lat": -7.0110751,
+          "listings": 1,
+          "lon": 110.391791,
+          "price": 9.0
+        },
+        {
+          "Area": "Sawah Besar",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.1606672,
+          "listings": 1,
+          "lon": 106.8276549,
+          "price": 14.8
+        },
+        {
+          "Area": "Sawahan",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -7.2736162,
+          "listings": 1,
+          "lon": 112.7200915,
+          "price": 15.1
+        },
+        {
+          "Area": "Sawangan",
+          "City": "Depok",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.4001908,
+          "listings": 6,
+          "lon": 106.76372,
+          "price": 10.9
+        },
+        {
+          "Area": "Sayap Dago",
+          "City": "Bandung",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 2,
+          "lon": NaN,
+          "price": 20.2
+        },
+        {
+          "Area": "Sekayu",
+          "City": "Semarang",
+          "fill": [
+            255,
+            198,
+            0,
+            220
+          ],
+          "lat": -6.9804477,
+          "listings": 1,
+          "lon": 110.413759,
+          "price": 43.3
+        },
+        {
+          "Area": "Sektor 3A-Bintaro",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.269965,
+          "listings": 1,
+          "lon": 106.7549023,
+          "price": 16.0
+        },
+        {
+          "Area": "Sektor 6-Bintaro",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -6.269965,
+          "listings": 1,
+          "lon": 106.7549023,
+          "price": 21.9
+        },
+        {
+          "Area": "Sektor 7-Bintaro",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.2698194,
+          "listings": 3,
+          "lon": 106.7259907,
+          "price": 22.3
+        },
+        {
+          "Area": "Sektor 7A/B-Gading Serpong",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.248938,
+          "listings": 1,
+          "lon": 106.6174707,
+          "price": 15.4
+        },
+        {
+          "Area": "Sektor 8-Bintaro",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.269965,
+          "listings": 1,
+          "lon": 106.7549023,
+          "price": 13.4
+        },
+        {
+          "Area": "Sektor 9-Bintaro",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.2845941,
+          "listings": 18,
+          "lon": 106.7122729,
+          "price": 20.9
+        },
+        {
+          "Area": "Semampir",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -7.2195029,
+          "listings": 2,
+          "lon": 112.7489458,
+          "price": 9.7
+        },
+        {
+          "Area": "Semanan",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1666178,
+          "listings": 4,
+          "lon": 106.7023827,
+          "price": 13.9
+        },
+        {
+          "Area": "Semarang Barat",
+          "City": "Semarang",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.983425,
+          "listings": 11,
+          "lon": 110.3886509,
+          "price": 16.9
+        },
+        {
+          "Area": "Semarang Selatan",
+          "City": "Semarang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.9969069,
+          "listings": 1,
+          "lon": 110.4257045,
+          "price": 13.9
+        },
+        {
+          "Area": "Semarang Tengah",
+          "City": "Semarang",
+          "fill": [
+            255,
+            222,
+            0,
+            220
+          ],
+          "lat": -6.9786542,
+          "listings": 9,
+          "lon": 110.4217815,
+          "price": 26.3
+        },
+        {
+          "Area": "Semarang Timur",
+          "City": "Semarang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.974037,
+          "listings": 7,
+          "lon": 110.4365669,
+          "price": 13.5
+        },
+        {
+          "Area": "Semarang Utara",
+          "City": "Semarang",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.9625015,
+          "listings": 2,
+          "lon": 110.4186032,
+          "price": 7.9
+        },
+        {
+          "Area": "Senayan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            147,
+            0,
+            220
+          ],
+          "lat": -6.2269109,
+          "listings": 2,
+          "lon": 106.8099197,
+          "price": 79.2
+        },
+        {
+          "Area": "Senen",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            216,
+            0,
+            220
+          ],
+          "lat": -6.1744233,
+          "listings": 3,
+          "lon": 106.8445744,
+          "price": 30.6
+        },
+        {
+          "Area": "Senopati",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            172,
+            0,
+            220
+          ],
+          "lat": -6.2307381,
+          "listings": 8,
+          "lon": 106.8082373,
+          "price": 61.5
+        },
+        {
+          "Area": "Sentul",
+          "City": "Bogor",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.5188423,
+          "listings": 6,
+          "lon": 106.8505707,
+          "price": 15.4
+        },
+        {
+          "Area": "Sentul City",
+          "City": "Bogor",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.5779253,
+          "listings": 19,
+          "lon": 106.8716416,
+          "price": 18.2
+        },
+        {
+          "Area": "Serang Baru",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.3859819,
+          "listings": 1,
+          "lon": 107.106175,
+          "price": 10.6
+        },
+        {
+          "Area": "Serpong",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.3201527,
+          "listings": 23,
+          "lon": 106.6655836,
+          "price": 16.3
+        },
+        {
+          "Area": "Serpong Regency Melati Mas",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 2,
+          "lon": NaN,
+          "price": 16.9
+        },
+        {
+          "Area": "Serpong Utara",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.2580267,
+          "listings": 1,
+          "lon": 106.663251,
+          "price": 17.6
+        },
+        {
+          "Area": "Serpong Villa Melati Mas",
+          "City": "Tangerang Selatan",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.270702,
+          "listings": 1,
+          "lon": 106.655781,
+          "price": 19.7
+        },
+        {
+          "Area": "Setiabudi",
+          "City": "Bandung",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.8689938,
+          "listings": 6,
+          "lon": 107.5934024,
+          "price": 14.7
+        },
+        {
+          "Area": "Setra Duta",
+          "City": "Bandung",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.8692406,
+          "listings": 6,
+          "lon": 107.5653495,
+          "price": 14.0
+        },
+        {
+          "Area": "Setu",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.3365693,
+          "listings": 1,
+          "lon": 107.0421387,
+          "price": 10.0
+        },
+        {
+          "Area": "Sidoarjo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -7.3307571,
+          "listings": 2,
+          "lon": 112.7251609,
+          "price": 10.2
+        },
+        {
+          "Area": "Sindang Jaya",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1571012,
+          "listings": 2,
+          "lon": 106.5034901,
+          "price": 14.2
+        },
+        {
+          "Area": "Singgasana",
+          "City": "Bandung",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.9582334,
+          "listings": 1,
+          "lon": 107.5977187,
+          "price": 16.5
+        },
+        {
+          "Area": "Soekarno Hatta",
+          "City": "Bandung",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.9404587,
+          "listings": 3,
+          "lon": 107.6684344,
+          "price": 15.1
+        },
+        {
+          "Area": "Srengseng",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            220,
+            0,
+            220
+          ],
+          "lat": -6.2095235,
+          "listings": 2,
+          "lon": 106.7546797,
+          "price": 27.8
+        },
+        {
+          "Area": "Srondol",
+          "City": "Semarang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.0512105,
+          "listings": 1,
+          "lon": 110.417948,
+          "price": 13.6
+        },
+        {
+          "Area": "Sukaraja",
+          "City": "Bogor",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.5721195,
+          "listings": 1,
+          "lon": 106.8403033,
+          "price": 17.3
+        },
+        {
+          "Area": "Sukasari",
+          "City": "Bandung",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -6.8892912,
+          "listings": 1,
+          "lon": 107.5887051,
+          "price": 19.0
+        },
+        {
+          "Area": "Sukmajaya",
+          "City": "Depok",
+          "fill": [
+            255,
+            237,
+            0,
+            220
+          ],
+          "lat": -6.411191,
+          "listings": 6,
+          "lon": 106.8440563,
+          "price": 15.6
+        },
+        {
+          "Area": "Sukolilo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.2929641,
+          "listings": 3,
+          "lon": 112.7864133,
+          "price": 13.4
+        },
+        {
+          "Area": "Sukomanunggal",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -7.2685368,
+          "listings": 1,
+          "lon": 112.7009952,
+          "price": 11.7
+        },
+        {
+          "Area": "Summarecon Bandung",
+          "City": "Bandung",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.9562197,
+          "listings": 4,
+          "lon": 107.6951188,
+          "price": 20.5
+        },
+        {
+          "Area": "Summarecon Bekasi",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.2232744,
+          "listings": 10,
+          "lon": 106.9920813,
+          "price": 20.4
+        },
+        {
+          "Area": "Summarecon Bogor",
+          "City": "Bogor",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -6.6247353,
+          "listings": 4,
+          "lon": 106.8559337,
+          "price": 22.2
+        },
+        {
+          "Area": "Sumur Batu",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            234,
+            0,
+            220
+          ],
+          "lat": -6.1628613,
+          "listings": 1,
+          "lon": 106.87001,
+          "price": 17.5
+        },
+        {
+          "Area": "Sunrise Garden",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 2,
+          "lon": NaN,
+          "price": 23.2
+        },
+        {
+          "Area": "Sunter",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            233,
+            0,
+            220
+          ],
+          "lat": -6.1495523,
+          "listings": 23,
+          "lon": 106.8895179,
+          "price": 18.5
+        },
+        {
+          "Area": "Surabaya Kota",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            232,
+            0,
+            220
+          ],
+          "lat": -7.2430228,
+          "listings": 12,
+          "lon": 112.7421627,
+          "price": 18.9
+        },
+        {
+          "Area": "Sutera Onix Alam Sutera",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            223,
+            0,
+            220
+          ],
+          "lat": NaN,
+          "listings": 1,
+          "lon": NaN,
+          "price": 25.1
+        },
+        {
+          "Area": "Sutera Sitara Alam Sutera",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            225,
+            0,
+            220
+          ],
+          "lat": -6.2353154,
+          "listings": 1,
+          "lon": 106.6514984,
+          "price": 23.7
+        },
+        {
+          "Area": "Sutorejo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -7.259705,
+          "listings": 1,
+          "lon": 112.7925948,
+          "price": 12.3
+        },
+        {
+          "Area": "Suvarna Sutera",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            244,
+            0,
+            220
+          ],
+          "lat": -6.1822888,
+          "listings": 1,
+          "lon": 106.4972069,
+          "price": 10.6
+        },
+        {
+          "Area": "Tajur Halang",
+          "City": "Bogor",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.680371,
+          "listings": 3,
+          "lon": 106.7725806,
+          "price": 13.0
+        },
+        {
+          "Area": "Taman Grisenda",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            235,
+            0,
+            220
+          ],
+          "lat": -6.1328676,
+          "listings": 2,
+          "lon": 106.7566511,
+          "price": 17.0
+        },
+        {
+          "Area": "Taman Kopo Indah",
+          "City": "Bandung",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.9619418,
+          "listings": 3,
+          "lon": 107.5592618,
+          "price": 11.8
+        },
+        {
+          "Area": "Taman Palem",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.1243035,
+          "listings": 2,
+          "lon": 106.7102981,
+          "price": 16.3
+        },
+        {
+          "Area": "Taman Ratu",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.1799213,
+          "listings": 1,
+          "lon": 106.7679249,
+          "price": 14.9
+        },
+        {
+          "Area": "Taman Surya",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.1323867,
+          "listings": 2,
+          "lon": 106.7147698,
+          "price": 11.6
+        },
+        {
+          "Area": "Tambaksari",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -7.2493412,
+          "listings": 1,
+          "lon": 112.7670031,
+          "price": 13.3
+        },
+        {
+          "Area": "Tambun Selatan",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.2393387,
+          "listings": 1,
+          "lon": 107.0463594,
+          "price": 19.5
+        },
+        {
+          "Area": "Tambun Utara",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            247,
+            0,
+            220
+          ],
+          "lat": -6.2213676,
+          "listings": 1,
+          "lon": 107.0487776,
+          "price": 8.3
+        },
+        {
+          "Area": "Tanah Abang",
+          "City": "Jakarta Pusat",
+          "fill": [
+            255,
+            211,
+            0,
+            220
+          ],
+          "lat": -6.1857127,
+          "listings": 3,
+          "lon": 106.8108938,
+          "price": 34.0
+        },
+        {
+          "Area": "Tanah Baru",
+          "City": "Depok",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.3746987,
+          "listings": 1,
+          "lon": 106.8000543,
+          "price": 11.0
+        },
+        {
+          "Area": "Tanah Mas",
+          "City": "Semarang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.9602512,
+          "listings": 3,
+          "lon": 110.4018668,
+          "price": 13.7
+        },
+        {
+          "Area": "Tanah Sareal",
+          "City": "Bogor",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.5725113,
+          "listings": 7,
+          "lon": 106.8012872,
+          "price": 19.8
+        },
+        {
+          "Area": "Tandes",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -7.2551475,
+          "listings": 1,
+          "lon": 112.6740212,
+          "price": 20.8
+        },
+        {
+          "Area": "Tangerang",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.1769753,
+          "listings": 4,
+          "lon": 106.6320106,
+          "price": 13.3
+        },
+        {
+          "Area": "Tangerang Kota",
+          "City": "Tangerang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -6.1325649,
+          "listings": 3,
+          "lon": 106.6423653,
+          "price": 13.9
+        },
+        {
+          "Area": "Tanjung Duren",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            231,
+            0,
+            220
+          ],
+          "lat": -6.1725816,
+          "listings": 2,
+          "lon": 106.7884577,
+          "price": 19.6
+        },
+        {
+          "Area": "Tanjung Priok",
+          "City": "Jakarta Utara",
+          "fill": [
+            255,
+            241,
+            0,
+            220
+          ],
+          "lat": -6.1288579,
+          "listings": 2,
+          "lon": 106.8707932,
+          "price": 12.9
+        },
+        {
+          "Area": "Tapos",
+          "City": "Depok",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.4213869,
+          "listings": 10,
+          "lon": 106.8783073,
+          "price": 16.0
+        },
+        {
+          "Area": "Tarumajaya",
+          "City": "Bekasi",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.1115812,
+          "listings": 1,
+          "lon": 106.9904053,
+          "price": 11.0
+        },
+        {
+          "Area": "Tebet",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            226,
+            0,
+            220
+          ],
+          "lat": -6.2263977,
+          "listings": 7,
+          "lon": 106.8584389,
+          "price": 23.2
+        },
+        {
+          "Area": "Tegalsari",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            217,
+            0,
+            220
+          ],
+          "lat": -7.2763435,
+          "listings": 2,
+          "lon": 112.7337319,
+          "price": 29.4
+        },
+        {
+          "Area": "Tembalang",
+          "City": "Semarang",
+          "fill": [
+            255,
+            239,
+            0,
+            220
+          ],
+          "lat": -7.0601456,
+          "listings": 21,
+          "lon": 110.4466015,
+          "price": 14.3
+        },
+        {
+          "Area": "Tenjo",
+          "City": "Bogor",
+          "fill": [
+            255,
+            240,
+            0,
+            220
+          ],
+          "lat": -6.3270031,
+          "listings": 1,
+          "lon": 106.4638708,
+          "price": 13.1
+        },
+        {
+          "Area": "Terusan Buah Batu",
+          "City": "Bandung",
+          "fill": [
+            255,
+            238,
+            0,
+            220
+          ],
+          "lat": -6.9663472,
+          "listings": 1,
+          "lon": 107.6374349,
+          "price": 15.0
+        },
+        {
+          "Area": "Tomang",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            219,
+            0,
+            220
+          ],
+          "lat": -6.1727245,
+          "listings": 5,
+          "lon": 106.7973014,
+          "price": 27.9
+        },
+        {
+          "Area": "Tubagus Angke",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            245,
+            0,
+            220
+          ],
+          "lat": -6.1419083,
+          "listings": 1,
+          "lon": 106.8020556,
+          "price": 10.0
+        },
+        {
+          "Area": "Tuntang",
+          "City": "Semarang",
+          "fill": [
+            255,
+            228,
+            0,
+            220
+          ],
+          "lat": -7.2608171,
+          "listings": 1,
+          "lon": 110.4540419,
+          "price": 22.0
+        },
+        {
+          "Area": "Turangga",
+          "City": "Bandung",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -6.9397199,
+          "listings": 5,
+          "lon": 107.6312477,
+          "price": 15.8
+        },
+        {
+          "Area": "Ujungberung",
+          "City": "Bandung",
+          "fill": [
+            255,
+            248,
+            0,
+            220
+          ],
+          "lat": -6.9053267,
+          "listings": 2,
+          "lon": 107.7109547,
+          "price": 7.8
+        },
+        {
+          "Area": "Ulujami",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            243,
+            0,
+            220
+          ],
+          "lat": -6.2361505,
+          "listings": 1,
+          "lon": 106.7638814,
+          "price": 11.2
+        },
+        {
+          "Area": "Veteran",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            230,
+            0,
+            220
+          ],
+          "lat": -6.267199,
+          "listings": 1,
+          "lon": 106.7678909,
+          "price": 20.7
+        },
+        {
+          "Area": "Villa Meruya",
+          "City": "Jakarta Barat",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -6.2080916,
+          "listings": 2,
+          "lon": 106.7245566,
+          "price": 11.9
+        },
+        {
+          "Area": "Warung Buncit",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -6.2445809,
+          "listings": 1,
+          "lon": 106.8259557,
+          "price": 21.0
+        },
+        {
+          "Area": "Wiyung",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -7.3110038,
+          "listings": 8,
+          "lon": 112.6894997,
+          "price": 16.2
+        },
+        {
+          "Area": "Wonokromo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            229,
+            0,
+            220
+          ],
+          "lat": -7.3020554,
+          "listings": 1,
+          "lon": 112.7392222,
+          "price": 21.2
+        },
+        {
+          "Area": "Wonorejo",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            242,
+            0,
+            220
+          ],
+          "lat": -7.3102812,
+          "listings": 2,
+          "lon": 112.815267,
+          "price": 12.0
+        },
+        {
+          "Area": "kertajaya",
+          "City": "Surabaya",
+          "fill": [
+            255,
+            227,
+            0,
+            220
+          ],
+          "lat": -7.2824513,
+          "listings": 1,
+          "lon": 112.7550734,
+          "price": 22.7
+        },
+        {
+          "Area": "papandayan",
+          "City": "Semarang",
+          "fill": [
+            255,
+            236,
+            0,
+            220
+          ],
+          "lat": -7.0148112,
+          "listings": 1,
+          "lon": 110.4063902,
+          "price": 16.0
+        },
+        {
+          "Area": "patra kuningan",
+          "City": "Jakarta Selatan",
+          "fill": [
+            255,
+            195,
+            0,
+            220
+          ],
+          "lat": -6.2327037,
+          "listings": 2,
+          "lon": 106.8320428,
+          "price": 45.3
+        }
+      ],
+      "elevationScale": 100,
+      "extruded": true,
+      "getElevation": "@@=price",
+      "getFillColor": "@@=fill",
+      "getPosition": "@@=[lon, lat]",
+      "id": "8273385c-c75e-4e3c-8c10-0792674969ce",
+      "pickable": true,
+      "radius": 400
+    }
+  ],
+  "mapProvider": "carto",
+  "mapStyle": "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+  "views": [
+    {
+      "@@type": "MapView",
+      "controller": true
+    }
+  ]
+};
+    const tooltip = {'text': '{Area}, {City}\nRp {price} juta/m²\n{listings} listings'};
+    const customLibraries = null;
+    const configuration = null;
+
+    const deckInstance = createDeck({
+                  container,
+      jsonInput,
+      tooltip,
+      customLibraries,
+      configuration,
+          });
+
+  </script>
+</html>
